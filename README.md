@@ -2,7 +2,7 @@
 
 Página de "muy pronto" de la Liga Ecuestre Virtual, para `ligaecuestrevirtual.com` mientras se construye la plataforma.
 
-Es HTML, CSS y JS estáticos, sin build ni dependencias: se puede servir desde cualquier hosting (Vercel, Caddy, Nginx, un bucket). Nada atado a un proveedor.
+Es HTML, CSS y JS estáticos, sin build ni dependencias: se puede servir desde cualquier hosting (GitHub Pages, Caddy, Nginx, un bucket). Nada atado a un proveedor.
 
 ## Cambiar la fecha del contador
 
@@ -22,14 +22,25 @@ npx serve .
 python3 -m http.server 8080
 ```
 
-## Despliegue en Vercel
+## Publicación en GitHub Pages
 
-1. En Vercel, **Add New → Project** e importar `gabyreload1983/lev-coming-soon`.
-2. Framework preset: **Other**. Sin build command, output directory: la raíz (`.`).
-3. Cada push a `main` se despliega solo.
-4. En **Settings → Domains**, agregar `ligaecuestrevirtual.com` y `www.ligaecuestrevirtual.com`, y cargar en el DNS de DonWeb los registros que indica Vercel.
+Se publica desde la rama `main`, en la raíz: cada push a `main` se publica solo, en uno o dos minutos.
 
-Cuando la plataforma pase al VPS, esos registros del dominio raíz se cambian a la IP del VPS (Caddy) y este proyecto de Vercel se da de baja.
+- `CNAME`: el dominio propio (`ligaecuestrevirtual.com`). No borrarlo.
+- `.nojekyll`: que GitHub sirva los archivos tal cual, sin pasar por Jekyll.
+
+DNS en DonWeb:
+
+| Tipo | Nombre | Valor |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| AAAA (opcional) | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
+| CNAME | `www` | `gabyreload1983.github.io.` |
+
+Cuando la plataforma pase al VPS, los registros `A` y `AAAA` del dominio raíz se cambian a la IP del VPS (Caddy), el `www` pasa a apuntar al VPS y se apaga GitHub Pages en este repo.
 
 ## Fuente
 
